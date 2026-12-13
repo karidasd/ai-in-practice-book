@@ -9,6 +9,13 @@
 <meta property="og:description" content="16 Chapters, 4 Appendices, 3 End-to-End Projects & 5 Google Colab Notebooks. Free Bilingual Edition (EN & EL)."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://karidasd.github.io/ai-in-practice-book/"/>
+<meta property="og:image" content="https://karidasd.github.io/ai-in-practice-book/social-preview.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Artificial Intelligence (AI) in Practice — Dimitris Karydas"/>
+<meta name="twitter:description" content="Complete Bilingual AI Handbook (EN & EL): ML, Python, LLMs, RAG, AI Agents & EU AI Act + Google Colab Notebooks."/>
+<meta name="twitter:image" content="https://karidasd.github.io/ai-in-practice-book/social-preview.png"/>
 <style>
   :root {
     --navy: #070d1f;
@@ -378,6 +385,74 @@
   }
   .colab-link:hover { background: var(--teal-dark); }
 
+  /* Interactive Quiz */
+  .quiz-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 28px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    max-width: 780px;
+  }
+  .quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+  .quiz-bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .quiz-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), #0284c7);
+    width: 10%;
+    transition: width 0.25s;
+  }
+  .quiz-q {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 16px;
+  }
+  .quiz-opts {
+    display: grid;
+    gap: 10px;
+  }
+  .quiz-opt {
+    text-align: left;
+    padding: 12px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: var(--ink);
+    font-size: 0.93rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--teal); background: #f0fdfa; }
+  .quiz-opt.correct { border-color: #059669; background: #ecfdf5; color: #065f46; font-weight: 600; }
+  .quiz-opt.wrong { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+  .quiz-fb {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .quiz-fb.show { display: block; }
+  .quiz-fb.ok { background: #f0fdfa; border-left: 4px solid #0f766e; color: #134e4a; }
+  .quiz-fb.err { background: #fef2f2; border-left: 4px solid #dc2626; color: #7f1d1d; }
+  .quiz-actions { margin-top: 16px; display: flex; justify-content: flex-end; gap: 10px; }
+
   /* Author Box */
   .author-box {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
@@ -434,6 +509,7 @@
       <a href="#overview"><span data-lang="en">Overview</span><span data-lang="el">Περιγραφή</span></a>
       <a href="#curriculum"><span data-lang="en">Chapters</span><span data-lang="el">Κεφάλαια</span></a>
       <a href="#notebooks"><span data-lang="en">Colab Notebooks</span><span data-lang="el">Notebooks</span></a>
+      <a href="#quiz"><span data-lang="en">AI Quiz</span><span data-lang="el">Quiz AI</span></a>
       <a href="#author"><span data-lang="en">Author</span><span data-lang="el">Συγγραφέας</span></a>
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
@@ -654,7 +730,30 @@
   </div>
 </section>
 
-<section id="author" class="alt">
+<section id="quiz" class="alt">
+  <div class="wrap">
+    <div class="sec-kicker"><span data-lang="en">Interactive Self-Check</span><span data-lang="el">Διαδραστικό Quiz</span></div>
+    <h2 class="sec-title"><span data-lang="en">Test Your Modern AI Knowledge (2-Minute Quiz)</span><span data-lang="el">Δοκιμάστε τις Γνώσεις σας στην AI (Quiz 2 Λεπτών)</span></h2>
+    <p class="sec-desc">
+      <span data-lang="en">10 quick questions drawn directly from the book—covering ML, LLMs, RAG, AI Agents, and the EU AI Act.</span>
+      <span data-lang="el">10 γρήγορες ερωτήσεις απευθείας από την ύλη του βιβλίου — ML, LLMs, RAG, AI Agents και EU AI Act.</span>
+    </p>
+    <div class="quiz-box" id="quiz-box">
+      <div class="quiz-top">
+        <span id="q-progress">Question 1 / 10</span>
+        <span id="q-score">Score: 0</span>
+      </div>
+      <div class="quiz-bar"><div class="quiz-bar-fill" id="q-bar"></div></div>
+      <div id="q-body"></div>
+      <div class="quiz-fb" id="q-fb"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-primary" id="q-next" style="border:none;cursor:pointer;display:none;" onclick="nextQuestion()"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="author">
   <div class="wrap">
     <div class="author-box">
       <div>
@@ -685,12 +784,128 @@
 </footer>
 
 <script>
+  const QUIZ_DATA = [
+    {
+      en: { q: "All AI systems deployed in the world today—including frontier LLMs—belong to which category?", opts: ["Artificial Superintelligence (ASI)", "Artificial General Intelligence (AGI)", "Artificial Narrow Intelligence (Narrow AI)", "Quantum Consciousness"], ans: 2, exp: "Every production AI system today is Narrow AI (ANI), even when it handles a wide range of cognitive tasks." },
+      el: { q: "Σε ποια κατηγορία ανήκουν όλα τα σημερινά συστήματα AI (συμπεριλαμβανομένων των σύγχρονων LLMs);", opts: ["Τεχνητή Υπερνοημοσύνη (ASI)", "Γενική Τεχνητή Νοημοσύνη (AGI)", "Στενή Τεχνητή Νοημοσύνη (Narrow AI)", "Κβαντική Νοημοσύνη"], ans: 2, exp: "Κάθε σημερινό σύστημα AI ανήκει στη Στενή AI (Narrow AI), παρότι καλύπτει μεγάλο εύρος εργασιών." }
+    },
+    {
+      en: { q: "Why should feature scaling (e.g., StandardScaler) always be fit ONLY on the training set inside a Pipeline?", opts: ["To make the code run slower", "To prevent Data Leakage from the test set", "Because Scikit-learn rejects test sets", "To increase overfitting"], ans: 1, exp: "Fitting scalers or imputers on the full dataset leaks test-set statistics into training, inflating validation scores." },
+      el: { q: "Γιατί η κανονικοποίηση (π.χ. StandardScaler) πρέπει να γίνεται ΜΟΝΟ στο train set μέσα σε ένα Pipeline;", opts: ["Για να τρέχει πιο αργά ο κώδικας", "Για να αποτραπεί η Διαρροή Δεδομένων (Data Leakage)", "Επειδή το Scikit-learn δεν δέχεται test set", "Για να αυξηθεί το overfitting"], ans: 1, exp: "Αν υπολογίσουμε μέσο/διασπορά σε όλο το dataset πριν το split, διαρρέει πληροφορία από το test set." }
+    },
+    {
+      en: { q: "A fraud-detection model predicts 'Not Fraud' for 100% of transactions on a dataset where 99.5% are legitimate. What is its Accuracy?", opts: ["0%", "50%", "99.5% (showing the Accuracy Paradox)", "100%"], ans: 2, exp: "On imbalanced datasets, high Accuracy is misleading; Precision, Recall, and F1-Score are essential." },
+      el: { q: "Ένα μοντέλο απάτης προβλέπει πάντα «Καμία Απάτη» σε dataset όπου το 99,5% είναι νόμιμες συναλλαγές. Ποιο είναι το Accuracy;", opts: ["0%", "50%", "99,5% (το Παράδοξο του Accuracy)", "100%"], ans: 2, exp: "Σε ανισόρροπα datasets το Accuracy παραπλανά· χρειάζονται Precision, Recall και F1-Score." }
+    },
+    {
+      en: { q: "Which 2017 architecture introduced Self-Attention and made modern LLMs possible?", opts: ["Support Vector Machines", "Transformers", "k-Nearest Neighbors", "Decision Stumps"], ans: 1, exp: "The 2017 paper 'Attention Is All You Need' introduced the Transformer architecture powering modern LLMs." },
+      el: { q: "Ποια αρχιτεκτονική του 2017 εισήγαγε το Self-Attention και έφερε την επανάσταση των σύγχρονων LLMs;", opts: ["Support Vector Machines", "Transformers", "k-Nearest Neighbors", "Decision Stumps"], ans: 1, exp: "Η εργασία 'Attention Is All You Need' (2017) εισήγαγε τους Transformers, θεμέλιο των σημερινών LLMs." }
+    },
+    {
+      en: { q: "What does setting Temperature = 0 (or near 0) do when calling an LLM API?", opts: ["Makes responses more deterministic and focused", "Makes responses wildly creative and random", "Deletes the system prompt", "Doubles the context window"], ans: 0, exp: "Lower temperature sharpens token probabilities, making outputs repeatable and ideal for JSON/factual tasks." },
+      el: { q: "Τι πετυχαίνουμε όταν ορίζουμε Temperature = 0 (ή κοντά στο 0) σε ένα LLM;", opts: ["Πιο σταθερές, ντετερμινιστικές απαντήσεις", "Πιο τυχαίες και δημιουργικές απαντήσεις", "Διαγραφή του system prompt", "Διπλασιασμό του context window"], ans: 0, exp: "Χαμηλή θερμοκρασία επιλέγει τα πιο πιθανά tokens — ιδανική για δομημένο JSON και τεκμηριωμένες απαντήσεις." }
+    },
+    {
+      en: { q: "What is the primary purpose of RAG (Retrieval-Augmented Generation)?", opts: ["To train an LLM from scratch", "To ground LLM answers in retrieved private/up-to-date documents", "To compress images", "To bypass API rate limits"], ans: 1, exp: "RAG retrieves relevant passages from your own documents and injects them into the prompt to reduce hallucinations." },
+      el: { q: "Ποιος είναι ο βασικός σκοπός του RAG (Retrieval-Augmented Generation);", opts: ["Εκπαίδευση LLM από το μηδέν", "Τεκμηρίωση απαντήσεων του LLM με ανάκτηση δικών μας/επίκαιρων εγγράφων", "Συμπίεση εικόνων", "Παράκαμψη ορίων API"], ans: 1, exp: "Το RAG ανακτά τα σχετικά αποσπάσματα από τα αρχεία μας και τα δίνει ως πλαίσιο στο LLM, μειώνοντας τις παραισθήσεις." }
+    },
+    {
+      en: { q: "How does the Model Context Protocol (MCP) help AI Agents?", opts: ["It replaces Python with C++", "It provides a standardized 'USB-C' interface connecting models to tools and data", "It increases GPU clock speed", "It encrypts PDF files"], ans: 1, exp: "MCP standardizes how AI models securely discover and call external tools, databases, and APIs." },
+      el: { q: "Πώς βοηθά το Model Context Protocol (MCP) τους σύγχρονους AI Agents;", opts: ["Αντικαθιστά την Python", "Λειτουργεί ως ενιαίο πρότυπο («USB-C») σύνδεσης μοντέλων με εργαλεία και δεδομένα", "Αυξάνει την ταχύτητα της GPU", "Κρυπτογραφεί αρχεία PDF"], ans: 1, exp: "Το MCP τυποποιεί την ασφαλή σύνδεση των AI μοντέλων με βάσεις δεδομένων, APIs και εργαλεία." }
+    },
+    {
+      en: { q: "What is an Indirect Prompt Injection attack?", opts: ["Typing a slow prompt", "Malicious instructions hidden inside an external webpage or document read by an AI Agent", "Forgetting to install numpy", "Using too many tokens"], ans: 1, exp: "When an agent reads untrusted external data containing hidden instructions, it can be hijacked unless guarded." },
+      el: { q: "Τι είναι η επίθεση Indirect Prompt Injection;", opts: ["Πολύ αργή πληκτρολόγηση prompt", "Κακόβουλες οδηγίες κρυμμένες μέσα σε εξωτερικό έγγραφο ή ιστοσελίδα που διαβάζει ένας AI Agent", "Απουσία της βιβλιοθήκης numpy", "Υπέρβαση ορίου tokens"], ans: 1, exp: "Κρυμμένες εντολές σε εξωτερικά κείμενα μπορούν να παραπλανήσουν έναν agent να εκτελέσει ανεπιθύμητες ενέργειες." }
+    },
+    {
+      en: { q: "Under the EU AI Act (Regulation 2024/1689), AI systems used for hiring/CV screening and credit scoring fall under which tier?", opts: ["Minimal Risk", "Limited Risk", "High Risk", "Unregulated"], ans: 2, exp: "Employment, credit scoring, education, and biometric systems are classified as High Risk with strict compliance obligations." },
+      el: { q: "Σύμφωνα με τον EU AI Act (2024/1689), σε ποιο επίπεδο ανήκουν συστήματα AI για προσλήψεις/αξιολόγηση βιογραφικών και πιστοληπτική ικανότητα;", opts: ["Ελάχιστου Κινδύνου", "Περιορισμένου Κινδύνου", "Υψηλού Κινδύνου (High Risk)", "Εκτός ρύθμισης"], ans: 2, exp: "Προσλήψεις, πιστοληπτική αξιολόγηση, εκπαίδευση και κρίσιμες υποδομές υπάγονται στην κατηγορία Υψηλού Κινδύνου." }
+    },
+    {
+      en: { q: "What does 'Human-in-the-Loop' (HITL) mean in responsible AI deployment?", opts: ["Humans manually write every AI response", "Humans remain actively involved to verify outputs and approve critical decisions", "AI runs without any internet access", "Training data is never updated"], ans: 1, exp: "HITL keeps human judgment and accountability in control of high-stakes AI workflows." },
+      el: { q: "Τι σημαίνει η αρχή «Human-in-the-Loop» (HITL) στην υπεύθυνη χρήση της AI;", opts: ["Ότι οι άνθρωποι γράφουν κρυφά τις απαντήσεις", "Ότι ο άνθρωπος παραμένει στον έλεγχο, επαληθεύει αποτελέσματα και εγκρίνει κρίσιμες αποφάσεις", "Ότι η AI τρέχει μόνο χωρίς internet", "Ότι τα δεδομένα δεν ανανεώνονται ποτέ"], ans: 1, exp: "Η αρχή HITL διασφαλίζει ότι η τελική κρίση και ευθύνη παραμένει πάντα στον άνθρωπο." }
+    }
+  ];
+
+  let curLang = 'en', qIdx = 0, qScore = 0, qAnswered = false;
+
+  function renderQuiz() {
+    const isEl = curLang === 'el';
+    const boxBody = document.getElementById('q-body');
+    const fb = document.getElementById('q-fb');
+    const nextBtn = document.getElementById('q-next');
+    fb.className = 'quiz-fb';
+    fb.innerHTML = '';
+    nextBtn.style.display = 'none';
+
+    if (qIdx >= QUIZ_DATA.length) {
+      document.getElementById('q-progress').textContent = isEl ? 'Ολοκληρώθηκε!' : 'Completed!';
+      document.getElementById('q-score').textContent = (isEl ? 'Βαθμολογία: ' : 'Score: ') + qScore + ' / ' + QUIZ_DATA.length;
+      document.getElementById('q-bar').style.width = '100%';
+      const msg = qScore >= 8
+        ? (isEl ? 'Εξαιρετική επίδοση! Έχετε ήδη πολύ ισχυρή βάση στη σύγχρονη AI.' : 'Excellent! You already have a strong command of modern AI concepts.')
+        : (isEl ? 'Πολύ καλή αρχή! Το βιβλίο καλύπτει αναλυτικά όλες αυτές τις έννοιες με παραδείγματα και κώδικα.' : 'Great start! The book walks you step-by-step through every one of these topics with runnable code.');
+      boxBody.innerHTML = `<p class="quiz-q">${isEl ? 'Τελικό Αποτέλεσμα:' : 'Final Score:'} ${qScore} / ${QUIZ_DATA.length}</p><p style="color:#475569;margin-bottom:16px;">${msg}</p>`;
+      nextBtn.textContent = isEl ? 'Επανάληψη Quiz' : 'Retake Quiz';
+      nextBtn.style.display = 'inline-flex';
+      return;
+    }
+
+    const item = QUIZ_DATA[qIdx][curLang];
+    document.getElementById('q-progress').textContent = (isEl ? 'Ερώτηση ' : 'Question ') + (qIdx + 1) + ' / ' + QUIZ_DATA.length;
+    document.getElementById('q-score').textContent = (isEl ? 'Σκορ: ' : 'Score: ') + qScore;
+    document.getElementById('q-bar').style.width = ((qIdx + 1) / QUIZ_DATA.length * 100) + '%';
+    qAnswered = false;
+
+    const optsHtml = item.opts.map((o, i) => `<button class="quiz-opt" onclick="answerQuiz(${i}, this)">${o}</button>`).join('');
+    boxBody.innerHTML = `<div class="quiz-q">${item.q}</div><div class="quiz-opts">${optsHtml}</div>`;
+  }
+
+  function answerQuiz(idx, btn) {
+    if (qAnswered) return;
+    qAnswered = true;
+    const item = QUIZ_DATA[qIdx][curLang];
+    const isEl = curLang === 'el';
+    const buttons = document.querySelectorAll('.quiz-opt');
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add('correct');
+    });
+    const fb = document.getElementById('q-fb');
+    if (idx === item.ans) {
+      qScore++;
+      fb.className = 'quiz-fb show ok';
+      fb.innerHTML = `<strong>${isEl ? 'Σωστά!' : 'Correct!'}</strong> ${item.exp}`;
+    } else {
+      btn.classList.add('wrong');
+      fb.className = 'quiz-fb show err';
+      fb.innerHTML = `<strong>${isEl ? 'Όχι ακριβώς.' : 'Not quite.'}</strong> ${item.exp}`;
+    }
+    document.getElementById('q-score').textContent = (isEl ? 'Σκορ: ' : 'Score: ') + qScore;
+    const nextBtn = document.getElementById('q-next');
+    nextBtn.textContent = qIdx === QUIZ_DATA.length - 1 ? (isEl ? 'Δες Αποτέλεσμα' : 'See Result') : (isEl ? 'Επόμενη Ερώτηση →' : 'Next Question →');
+    nextBtn.style.display = 'inline-flex';
+  }
+
+  function nextQuestion() {
+    if (qIdx >= QUIZ_DATA.length) {
+      qIdx = 0; qScore = 0;
+    } else {
+      qIdx++;
+    }
+    renderQuiz();
+  }
+
   function setLang(lang) {
+    curLang = lang;
     document.body.classList.toggle('el', lang === 'el');
     document.documentElement.lang = lang;
     document.getElementById('btn-en').classList.toggle('active', lang === 'en');
     document.getElementById('btn-el').classList.toggle('active', lang === 'el');
+    renderQuiz();
   }
+
+  renderQuiz();
 </script>
 </body>
 </html>
