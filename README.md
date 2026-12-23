@@ -93,3 +93,16 @@ jupyter notebook notebooks/
 - **Author:** Dimitris Karydas — [LinkedIn Profile](https://www.linkedin.com/in/dimitris-karydas-04638362/)
 - **Code & Notebooks:** Released under the [MIT License](LICENSE).
 - **Book Manuscripts (PDFs):** © 2026 Dimitris Karydas. All rights reserved. Permitted for personal study and educational reference with attribution.
+
+
+---
+
+## 🐳 Run All Companion Notebooks Locally with Docker (GHCR)
+
+Launch a pre-configured **JupyterLab** environment with all 5 AI Notebooks in one command:
+
+```bash
+docker run -p 8888:8888 ghcr.io/karidasd/ai-in-practice-lab:latest
+```
+
+Then open `http://localhost:8888` in your browser.
